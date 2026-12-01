@@ -223,6 +223,7 @@ https://support.tradeskillmaster.com/en_US/addon/why-am-i-missing-crafting-costs
 |---|---|
 | Most low greens are worth more vendored or disenchanted than listed | [community: Blizzard forum thread above] |
 | Without Enchanting on any of your characters, `destroy` is information only: it tells you when to sell a green to an enchanter's price, not what you can realise | [inference] |
+| `destroy` is TSM's expected disenchant value: its own per-version table (Forever has one, `LibTSMData/Destroy/Disenchant.lua`) of dust, essence and shard by item class, quality and item level, each priced by the General setting "Destroy value source" (`dbmarket` by default). It returns no value when any expected material has no price, and the table carries no skill requirement | [TSM, source] |
 | Vendoring operation on the greens group: `sellAfterExpired` `2`, `vsMarketValue` `first(dbregionsaleavg, dbmarket, dbmarket(baseitem), dbregionmarketavg)`, `vsMaxMarketValue` `0c` | [inference]. With the max at 0c the rule is simply "sell after 2 failed listings"; pairs with Auctioning `maxExpires` 2 |
 | Stricter variant: `sellAfterExpired` `0`, `vsMaxMarketValue` `160% vendorsell` sells anything whose market value is under 1.6x vendor straight away | [inference]. Caution [TSM, source]: an item with no price data counts as value 0 and is sold |
 | Keep `Premium` and `Blues` out of the Vendoring operation (override with none) | [inference] |
@@ -273,6 +274,14 @@ wrap it in `first(vendorsell, 0)` or delete the item [observed 2026-11-30].
 | `minProfit` | `max(5s, 15% crafting)` | Default 100g never passes here [TSM default]; value [inference] |
 | `craftPriceMethod` | `first(dbregionsaleavg, min(dbminbuyout, dbmarket)) * 0.95` | Sale average first; else the lower of live floor and market, after the cut [inference]. Default is `first(dbminbuyout, dbmarket)*0.95` [TSM, source] |
 | Material cost | Leave the global default `min(dbmarket, crafting, vendorbuy, convert(dbmarket))` | Farmed leather is valued at what it would sell for, so a craft queues only when it beats selling the leather raw [TSM default; reading is inference] |
+
+Craft to disenchant, when one of your characters has Enchanting: make the craft value `max(<sell value>, 0.95 * destroy)`
+in the gear Crafting operation and in the global "Default craft value method", so the Crafting tab's Profit column counts
+disenchanting when it beats selling (the materials go to the AH, hence 95%). `max()` skips an argument with no value, so a
+craft that does not disenchant keeps its sell value. To see the amount, add a custom source
+`deprofit` = `ifgt(0.95 * destroy, crafting, 0.95 * destroy - crafting)` and tick its tooltip line: it shows only on a
+craft that is a disenchant profit. `crafting` cannot appear inside a craft value (TSM rejects it) [TSM, source; formulas
+inference].
 
 Leveling crafts made for skill-ups are not restock items: keep them out of the Crafting group and let `sell-crafted` or the vendor
 clear them [inference].
