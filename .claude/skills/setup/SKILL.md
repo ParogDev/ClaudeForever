@@ -94,6 +94,9 @@ In one line each, offer what else the workspace does, as buttons, and stop:
 
 - Never write anything under `<game>\_forever_\WTF` while `Wow.exe` runs. The hook in `.claude/settings.json` denies it too.
 - Never edit TSM's own addon files; TSM is All Rights Reserved. We change only its SavedVariables.
+- Setup installs no companion, overlay, scheduled task or background process, and offers none (WhatsAHanzi's `wah.exe`
+  included): see "Safety" in `CLAUDE.md`. If step 1 finds a `WhatsAHanzi` scheduled task (`schtasks /Query /TN
+  WhatsAHanzi`), say so and offer the README's undo steps.
 - Never put a character, realm or account name in a committed file. They live in `tsm/my-setup.md` and `tsm/plan.json`,
   both gitignored.
 - A missing piece is named where it broke ("AppHelper has no data for your realm", "TSM has not seen your Tailoring"), never a

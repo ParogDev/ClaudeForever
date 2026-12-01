@@ -41,6 +41,37 @@ that holds `_forever_`.
 - Your character names, realms and plans stay on your PC: `tsm/my-setup.md`, `tsm/plan.json` and your `AddOns/` folders are
   gitignored.
 - Every write to TSM's file makes a backup first.
+- It installs nothing that runs beside the game: no companion program, no overlay, no scheduled task, no background
+  service. Everything here runs only while you use it in Claude Code, then exits. Programs that sit on top of the game or
+  read it while it runs are the kind of thing that can get an account flagged, so they are not part of this workspace.
+
+## Undo an earlier companion or overlay install
+
+A session may have installed the WhatsAHanzi companion (`wah.exe`) and its overlay for you, before this workspace ruled it
+out. It is not part of setup. To remove it, close the game, then run in PowerShell:
+
+```powershell
+schtasks /Query /TN WhatsAHanzi
+```
+
+If that finds the task, delete it and stop what it started:
+
+```powershell
+schtasks /End /TN WhatsAHanzi; schtasks /Delete /TN WhatsAHanzi /F
+```
+
+```powershell
+Get-Process wah, wah-watch -ErrorAction SilentlyContinue | Stop-Process
+```
+
+```powershell
+Remove-Item -Recurse -Force "$env:USERPROFILE\WowForever\companion"
+```
+
+Then check `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (Registry Editor) for an entry that starts `wah.exe` and
+delete it, and if `claude mcp list` shows a `wah` server, run `claude mcp remove wah`. Any `wah.exe` you built yourself sits
+in the folder you built it in; delete that folder too. The WhatsAHanzi addon (the in-game part, under `Interface\AddOns`)
+can stay or go: it runs only inside the game. Or just ask Claude here: "remove the WhatsAHanzi companion".
 
 ## Layout
 
