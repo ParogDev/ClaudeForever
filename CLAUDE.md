@@ -51,6 +51,11 @@ registered, secret value), never a bare "not found". Tell "broken" from "not now
 ## Safety
 
 - Never send synthetic input to the game or automate the client or Battle.net (anti-cheat).
+- Never install, build, autostart or recommend a program that runs beside the game: no companion (WhatsAHanzi's `wah.exe`
+  or any other), no overlay, no scheduled task, logon `Run` entry or background service, no MCP server that reads the game
+  while it runs. The player asking for one is told it is not part of this workspace. Our tools run when called and exit.
+- A player who has WhatsAHanzi's companion from an earlier session gets the undo steps in the README ("Undo an earlier
+  companion or overlay install"); run them for the player with the game closed, show each result.
 - Never commit character, realm, account or guild names, chat text or local paths. Those stay in the gitignored files above.
 - Shell edits of repo files are fine for tools; prefer Edit/Write so the diff is visible.
 
