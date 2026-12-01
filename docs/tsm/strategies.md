@@ -255,6 +255,15 @@ counted. It is three custom price sources [inference throughout; the sources are
 Vendoring treats a string TSM cannot parse as 0 and sells, so after any edit of these strings look at the sell tab's list
 before pressing sell. `tools/tsm/skillup.py` values leveling products with the same test.
 
+Keep the sell tab and the post cap on this one test. On a Forever setup the sell tab was changed alone, to "market value
+under vendor price", while the post cap still used the AH low, a slow-seller penalty and a per-stack minimum. Items that
+beat the vendor by a little on the market and failed the gate stayed in the bags: the sell tab kept them and the post scan
+said "Posting disabled." (low greens, Green Hills pages, cooking mats). The fix was to build both from `post` again and to
+start `saleprice` from the market value, never `dbminbuyout`, which one cheap listing moves. After a change to either
+rule, check that every item with a vendor price is either on the sell tab or posts. An item with no vendor price cannot
+be sold to a merchant; if its Auctioning min price uses a bare `vendorsell` it shows as invalid (red) in the post scan, so
+wrap it in `first(vendorsell, 0)` or delete the item [observed 2026-11-30].
+
 ## 6. Crafting restock (`craft-lw`)
 
 | Setting | Value | Reasoning |
