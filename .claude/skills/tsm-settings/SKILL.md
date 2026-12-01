@@ -105,6 +105,7 @@ Sale data (Region Sale Avg, Sale Rate, Avg Daily Sold) exists only at region sco
 - **Sweep consumables for what the class uses** before mailing or posting a consumables group, and move those families into `Keep (never post)` (a group with no operation in any module).
 - **"My last N purchases"** means the newest rows of `csvBuys` after the client's latest write. While the game runs the file is stale; prepare from it, then re-read after the player closes the game and before applying.
 - **Make a stop readable.** When a rule stops an action (post cap 0 shows as "Posting disabled."), make the reason visible where the player looks (a custom-source tooltip line, the sell tab) and say what TSM's stock text means.
+- **Crafts worth disenchanting show in the Crafting tab.** With an Enchanter on the account, the gear Crafting operation and the global default craft value take `max(<sell value>, 0.95 * destroy)`, and a custom source `deprofit` = `ifgt(0.95 * destroy, crafting, 0.95 * destroy - crafting)` with its tooltip line shows the profit only where there is one. `destroy` is TSM's own disenchant table priced by "Destroy value source"; `crafting` is never allowed inside a craft value (`docs/tsm/strategies.md` 6).
 - **A Mailing operation without a target is skipped by TSM without a message.** Every new `Mail-*` operation needs its target set in the same change. Targets are character names: keep them in `tsm/plan.json`, never in a committed file.
 
 ## Limits
