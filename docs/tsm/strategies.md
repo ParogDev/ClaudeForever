@@ -289,6 +289,37 @@ clear them [inference].
 | Mailing counts what is in the **bags** of the sending character: it mails everything above `keepQty` and nothing at or below it. Bank stock is not counted and never mailed | [TSM] source (`Mailing/Internal/Groups.lua`) |
 | Sending mail and moving bank items remain the player's clicks in TSM's Mailing and Banking UI | [TSM] |
 
+## 7b. Bank and Character roles
+
+With more than two characters, give each one of two roles and keep one group tree for all of them. [inference]
+
+- **Bank.** Posts auctions and has no professions. Whatever it receives, it posts or sells.
+- **Character.** Plays, uses items and may have professions. It keeps what its own professions use and sends the rest to the Bank.
+
+Behaviour differs per character through operations, not groups. An operation's `ignorePlayer` list names the characters it
+does not run on, and TSM skips an ignored operation for them. Keys have the form `"Name - Faction - Realm"`. [TSM] source
+(`Operation.IsIgnored`)
+
+What each kind of item does, by character:
+
+| Items | Bank | Character with the profession | Character without it |
+|---|---|---|---|
+| Keep group (never post) | keep | keep | keep |
+| A profession's reagents (`Materials > <Profession>`) | post | keep in its own bank (Warehousing) | mail to a character with the profession, else to the Bank |
+| Everything else | post, or sell if it fails your post test | sell what fails the test, mail the rest to the Bank | same |
+| Grey junk | sell | sell | sell |
+
+Notes:
+
+- On a Character, sell before mailing. Selling first removes junk that would otherwise be mailed to the Bank and sold there.
+- Give each profession group a Mailing operation whose target is a character with that profession (the Bank if none) and a
+  Warehousing operation for its own bank. Each is ignored on the characters it should not run on.
+- Do not type the `ignorePlayer` lists by hand. Keep a roster (Bank, Characters, each one's professions) outside the repo,
+  because it names characters, and generate the lists from it with a script. Adding a character or profession then means
+  editing the roster and re-running the script. Re-running changes nothing if the roster did not change.
+- Optional: name one dedicated crafter per profession. Then only the crafter banks that profession's materials, everyone
+  else (the Bank included) mails them to the crafter, and the Bank stops posting them.
+
 ## 8. Fresh launch, ahead of the curve
 
 Nothing reliable about Forever's economy was found (one gold-seller blog, no data). This section is general fresh-economy
